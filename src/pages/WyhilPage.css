@@ -1,0 +1,377 @@
+.wyhil-page {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-secondary);
+}
+
+.wyhil-page__content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* 좌측 사이드바 */
+.wyhil-page__sidebar {
+  width: 320px;
+  background-color: var(--color-bg-primary);
+  border-right: 1px solid var(--color-border-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.wyhil-page__sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--color-border-primary);
+}
+
+.wyhil-page__sidebar-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 4px 0;
+}
+
+.wyhil-page__sidebar-subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* 새 채팅 버튼 */
+.wyhil-page__new-chat-button-container {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border-primary);
+}
+
+.wyhil-page__new-chat-button {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wyhil-page__new-chat-button:hover {
+  background-color: var(--color-primary-dark, var(--color-primary));
+  transform: translateY(-1px);
+}
+
+.wyhil-page__new-chat-button:active {
+  transform: translateY(0);
+}
+
+.wyhil-page__session-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.wyhil-page__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.wyhil-page__session-item {
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 4px;
+  background-color: var(--color-bg-primary);
+  border: 1px solid transparent;
+}
+
+.wyhil-page__session-item:hover {
+  background-color: var(--color-bg-hover);
+  border-color: var(--color-border-primary);
+}
+
+.wyhil-page__session-item.active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.wyhil-page__session-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wyhil-page__session-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.wyhil-page__session-question {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 4px 0;
+  line-height: 1.4;
+}
+
+.wyhil-page__session-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.wyhil-page__session-time {
+  flex: 1;
+}
+
+.wyhil-page__session-status {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.wyhil-page__session-item:not(.active) .wyhil-page__session-status.status-active {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.wyhil-page__session-item:not(.active) .wyhil-page__session-status.status-completed {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.wyhil-page__session-item:not(.active) .wyhil-page__session-status.status-dropped {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.wyhil-page__session-item.active .wyhil-page__session-status {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.wyhil-page__session-model {
+  margin-top: 8px;
+  font-size: 11px;
+  padding: 2px 8px;
+  background-color: rgba(var(--color-primary-rgb, 59, 130, 246), 0.1);
+  color: var(--color-primary);
+  border-radius: 10px;
+  display: inline-block;
+}
+
+/* 우측 상세 정보 */
+.wyhil-page__detail {
+  flex: 1;
+  background-color: var(--color-bg-secondary);
+  overflow-y: auto;
+}
+
+/* 새 채팅 영역 */
+.wyhil-page__new-chat-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px;
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.wyhil-page__new-chat-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.wyhil-page__detail-content {
+  padding: 32px;
+}
+
+.wyhil-page__detail-section {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.wyhil-page__detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.wyhil-page__detail-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 16px 0;
+}
+
+.wyhil-page__detail-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.wyhil-page__detail-model-badge {
+  padding: 6px 14px;
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wyhil-page__detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.wyhil-page__detail-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wyhil-page__detail-info-row--full {
+  grid-column: 1 / -1;
+}
+
+.wyhil-page__detail-info-row .label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.wyhil-page__detail-info-row .value {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.wyhil-page__detail-text-content {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+  word-wrap: break-word;
+}
+
+.wyhil-page__detail-doc-ids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wyhil-page__detail-doc-id {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: monospace;
+  color: var(--color-text-secondary);
+}
+
+/* 새 질문 섹션 */
+.wyhil-page__new-question {
+  background-color: var(--color-bg-primary);
+}
+
+.wyhil-page__message-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+}
+
+.wyhil-page__message-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.wyhil-page__chat-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.wyhil-page__model-select {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.wyhil-page__model-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.wyhil-page__send-button {
+  padding: 10px 24px;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wyhil-page__send-button:hover:not(:disabled) {
+  background-color: var(--color-primary-dark, var(--color-primary));
+  transform: translateY(-1px);
+}
+
+.wyhil-page__send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .wyhil-page__sidebar {
+    width: 280px;
+  }
+
+  .wyhil-page__message-content {
+    max-width: 85%;
+  }
+}
+

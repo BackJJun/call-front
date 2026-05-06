@@ -1,0 +1,259 @@
+/**
+ * 마크다운 렌더러 스타일
+ */
+
+.markdown-renderer {
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 0;
+}
+
+.markdown-renderer > *:first-child {
+  margin-top: 0 !important;
+}
+
+.markdown-renderer > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 제목 스타일 */
+.markdown-renderer h1,
+.markdown-renderer h2,
+.markdown-renderer h3,
+.markdown-renderer h4,
+.markdown-renderer h5,
+.markdown-renderer h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: 0;
+  margin-top: 2rem;
+}
+
+.markdown-renderer h1:first-child,
+.markdown-renderer h2:first-child,
+.markdown-renderer h3:first-child,
+.markdown-renderer h4:first-child,
+.markdown-renderer h5:first-child,
+.markdown-renderer h6:first-child {
+  margin-top: 0;
+}
+
+.markdown-renderer h1 { font-size: 1.5em; }
+.markdown-renderer h2 { font-size: 1.3em; }
+.markdown-renderer h3 { font-size: 1.1em; }
+.markdown-renderer h4 { font-size: 1.05em; }
+.markdown-renderer h5 { font-size: 1em; }
+.markdown-renderer h6 { font-size: 0.95em; }
+
+/* 문단 스타일 */
+.markdown-renderer p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.markdown-renderer p:first-child {
+  margin-top: 0;
+}
+
+.markdown-renderer p:last-child {
+  margin-bottom: 0;
+}
+
+/* br 태그는 기본 줄바꿈만 적용, 추가 여백 없음 */
+.markdown-renderer br {
+  display: block;
+  margin: 0;
+  line-height: 1;
+}
+
+/* 리스트 스타일 */
+.markdown-renderer ul,
+.markdown-renderer ol {
+  margin: 0;
+  padding-left: 1.5em;
+  line-height: 1;
+}
+
+.markdown-renderer ul:first-child,
+.markdown-renderer ol:first-child {
+  margin-top: 0;
+}
+
+.markdown-renderer ul:last-child,
+.markdown-renderer ol:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-renderer ul {
+  list-style-type: disc;
+}
+
+.markdown-renderer ol {
+  list-style-type: decimal;
+}
+
+.markdown-renderer li {
+  margin-bottom: 0;
+  padding-left: 0;
+}
+
+.markdown-renderer li:last-child {
+  margin-bottom: 0;
+}
+
+/* 중첩 리스트 */
+.markdown-renderer li > ul,
+.markdown-renderer li > ol {
+  margin: 0;
+}
+
+/* 리스트 내부 문단 */
+.markdown-renderer li > p {
+  margin: 0;
+  display: inline;
+}
+
+.markdown-renderer li > p:last-child {
+  margin: 0;
+}
+
+/* 리스트 아이템 내부 br 태그 처리 */
+.markdown-renderer li br {
+  display: block;
+  margin: 0.3em 0;
+  line-height: 1.4;
+}
+
+/* 코드 블록 스타일 */
+.markdown-renderer pre {
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-md);
+  overflow-x: auto;
+  margin: 0;
+}
+
+.markdown-renderer pre:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-renderer code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.markdown-renderer pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* 인라인 코드 스타일 */
+.markdown-renderer .markdown-inline-code {
+  background-color: var(--color-bg-tertiary);
+  padding: 2px 6px;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.9em;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+/* 링크 스타일 */
+.markdown-renderer a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  font-weight: normal;
+}
+
+.markdown-renderer a:hover {
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+/* 굵은 글씨는 링크가 아님 */
+.markdown-renderer strong a,
+.markdown-renderer a strong {
+  color: inherit;
+}
+
+/* 인용구 스타일 */
+.markdown-renderer blockquote {
+  border-left: 4px solid var(--color-border-primary);
+  padding-left: var(--spacing-md);
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.markdown-renderer blockquote:last-child {
+  margin-bottom: 0;
+}
+
+/* 테이블 스타일 */
+.markdown-renderer table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+}
+
+.markdown-renderer table:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-renderer th,
+.markdown-renderer td {
+  border: 1px solid var(--color-border-primary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  text-align: left;
+}
+
+.markdown-renderer th {
+  background-color: var(--color-bg-tertiary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 구분선 스타일 */
+.markdown-renderer hr {
+  border: none;
+  border-top: 1px solid var(--color-border-primary);
+  margin: 0;
+}
+
+.markdown-renderer hr:last-child {
+  margin-bottom: 0;
+}
+
+/* 이미지 스타일 */
+.markdown-renderer img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--border-radius-sm);
+  margin: 0;
+}
+
+.markdown-renderer img:last-child {
+  margin-bottom: 0;
+}
+
+/* 체크박스 (GFM) */
+.markdown-renderer input[type="checkbox"] {
+  margin-right: var(--spacing-xs);
+}
+
+/* 강조 스타일 */
+.markdown-renderer strong {
+  font-weight: var(--font-weight-semibold);
+  color: inherit;
+  line-height: 1.5;
+}
+
+.markdown-renderer em {
+  font-style: italic;
+  color: inherit;
+}
+
+.markdown-renderer del {
+  text-decoration: line-through;
+  color: inherit;
+}
+

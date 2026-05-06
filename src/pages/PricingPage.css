@@ -1,0 +1,566 @@
+/* Pricing Page - Matching Landing Page Style */
+.pricing-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f7fa;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Shapes Container */
+.pricing-bg-shapes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Use same neumorphic shapes as Landing Page */
+.pricing-page .neu-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.pricing-page .ripple-center-outer {
+  top: 10%;
+  left: 20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(200, 210, 230, 0.6) 0%, transparent 70%);
+}
+
+.pricing-page .ripple-center-inner {
+  top: 15%;
+  left: 25%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(180, 200, 220, 0.4) 0%, transparent 70%);
+}
+
+.pricing-page .ripple-br-outer {
+  bottom: -10%;
+  right: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(100, 150, 255, 0.15) 0%, transparent 70%);
+}
+
+.pricing-page .ripple-br-inner {
+  bottom: -5%;
+  right: 0%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(150, 120, 255, 0.1) 0%, transparent 70%);
+}
+
+.pricing-page .global-glow {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(41, 112, 255, 0.03) 0%, transparent 60%);
+}
+
+/* Content */
+.pricing-page__content {
+  flex: 1;
+  padding: 120px 24px 60px; /* Account for fixed nav */
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.pricing-page__header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.pricing-page__title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #4a6cf7;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.pricing-page__subtitle {
+  font-size: 15px;
+  color: #6b7b8a;
+  margin: 0 0 36px 0;
+}
+
+/* Billing Toggle - Slider Style */
+.pricing-page__billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background-color: #e8eef5;
+  border-radius: 30px;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.06), inset -2px -2px 5px rgba(255,255,255,0.8);
+}
+
+.pricing-page__billing-btn {
+  position: relative;
+  padding: 10px 28px;
+  border: none;
+  background: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7b8a;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pricing-page__billing-btn.active {
+  background-color: #fff;
+  color: #333;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.08), -2px -2px 8px rgba(255,255,255,0.9);
+}
+
+.pricing-page__discount-badge {
+  padding: 2px 8px;
+  background-color: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Plans */
+.pricing-page__plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 64px;
+}
+
+@media (max-width: 900px) {
+  .pricing-page__plans {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pricing-page__plan-card {
+  position: relative;
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 8px 8px 20px rgba(0,0,0,0.05), -8px -8px 20px rgba(255,255,255,0.9);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+.pricing-page__plan-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 12px 12px 30px rgba(0,0,0,0.08), -12px -12px 30px rgba(255,255,255,0.9);
+}
+
+.pricing-page__plan-card.popular {
+  border: 2px solid #4a6cf7;
+  box-shadow: 8px 8px 25px rgba(74, 108, 247, 0.12), -8px -8px 25px rgba(255,255,255,0.9);
+}
+
+.pricing-page__popular-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 4px 12px;
+  background: linear-gradient(135deg, #4a6cf7, #6366f1);
+  color: white;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Plan Header with Icon */
+.pricing-page__plan-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4a6cf7;
+  font-size: 22px;
+}
+
+.pricing-page__plan-header {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.pricing-page__plan-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pricing-page__plan-description {
+  font-size: 13px;
+  color: #8899a6;
+  margin: 0 0 16px 0;
+}
+
+.pricing-page__plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.pricing-page__price-amount {
+  font-size: 32px;
+  font-weight: 700;
+  color: #222;
+}
+
+.pricing-page__price-unit {
+  font-size: 14px;
+  color: #8899a6;
+}
+
+.pricing-page__contact-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Features */
+.pricing-page__features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px 0;
+  flex: 1;
+}
+
+.pricing-page__feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  color: #444;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pricing-page__feature-item svg {
+  flex-shrink: 0;
+  color: #4a6cf7;
+  width: 18px;
+  height: 18px;
+}
+
+/* CTA Button */
+.pricing-page__cta-button {
+  width: 100%;
+  padding: 14px 24px;
+  background-color: #4a6cf7;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pricing-page__cta-button:hover {
+  background-color: #3b5de7;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(74, 108, 247, 0.35);
+}
+
+.pricing-page__cta-button:active {
+  transform: translateY(0);
+}
+
+/* FAQ Section */
+.pricing-page__faq {
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.pricing-page__faq-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+  margin: 0 0 32px 0;
+}
+
+.pricing-page__faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pricing-page__faq-item {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.03), -4px -4px 12px rgba(255,255,255,0.8);
+}
+
+.pricing-page__faq-question {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 10px 0;
+}
+
+.pricing-page__faq-answer {
+  font-size: 14px;
+  color: #6b7b8a;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Import styles from LandingPage for nav and footer */
+/* Navigation styles should be inherited from LandingPage.css or redefine here */
+.pricing-page .landing-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(231, 229, 228, 0.5);
+}
+
+.pricing-page .landing-nav.scrolled {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.pricing-page .landing-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.pricing-page .landing-nav-links {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.pricing-page .landing-nav-links a {
+  color: #475569;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.pricing-page .landing-nav-links a:hover,
+.pricing-page .landing-nav-links a.active {
+  color: #2970FF;
+}
+
+.pricing-page .btn-landing-login {
+  padding: 0.6rem 1.4rem;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pricing-page .btn-landing-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Footer styles - same as landing */
+.pricing-page .landing-footer-dark {
+  background-color: #333333;
+  color: #b0b0b0;
+  padding: 1rem 0 1.5rem;
+  font-size: 0.7rem;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.pricing-page .footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pricing-page .footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0;
+}
+
+.pricing-page .footer-brand-area {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pricing-page .furence-logo-img {
+  height: 18px;
+  width: auto;
+  opacity: 0.9;
+}
+
+.pricing-page .footer-legal-links {
+  display: flex;
+  gap: 0.8rem;
+  font-size: 0.75rem;
+  color: #ccc;
+}
+
+.pricing-page .footer-legal-links span.bar {
+  color: #555;
+  font-size: 0.6rem;
+  position: relative;
+  top: 1px;
+}
+
+.pricing-page .footer-legal-links .highlight {
+  color: #fff;
+  font-weight: bold;
+}
+
+.pricing-page .footer-socials {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pricing-page .footer-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid #666;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.7rem;
+}
+
+.pricing-page .footer-icon-btn:hover {
+  border-color: #fff;
+  background: #444;
+}
+
+.pricing-page .footer-info {
+  line-height: 1.4;
+  font-size: 0.7rem;
+}
+
+.pricing-page .footer-info p {
+  margin: 0.1rem 0;
+}
+
+.pricing-page .footer-info .bar {
+  margin: 0 0.4rem;
+  color: #666;
+}
+
+.pricing-page .footer-divider-line {
+  height: 1px;
+  background: #444;
+  margin: 0.2rem 0;
+}
+
+.pricing-page .footer-certs {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.pricing-page .cert-logos {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pricing-page .cert-img {
+  height: 32px;
+  width: auto;
+}
+
+.pricing-page .cert-details {
+  font-size: 0.65rem;
+  color: #888;
+  line-height: 1.3;
+}
+
+.pricing-page .cert-details p strong {
+  color: #ccc;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .pricing-page__content {
+    padding: 100px 16px 40px;
+  }
+
+  .pricing-page__title {
+    font-size: 26px;
+  }
+
+  .pricing-page__subtitle {
+    font-size: 13px;
+  }
+
+  .pricing-page__plan-card {
+    padding: 24px 20px;
+  }
+
+  .pricing-page__price-amount {
+    font-size: 26px;
+  }
+  
+  .pricing-page .footer-top,
+  .pricing-page .footer-brand-area,
+  .pricing-page .footer-certs {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+}

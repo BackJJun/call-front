@@ -1,0 +1,1215 @@
+/* 반응형 디자인 - 모든 컴포넌트의 미디어 쿼리 통합 */
+
+/* ============================================
+   Extra Large Screen (1800px 이하)
+   ============================================ */
+@media (max-width: 1800px) {
+  /* Document List Header - 검색창과 버튼 세로 배치 */
+  .document-list__header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-md);
+  }
+
+  .document-list__title {
+    width: 100%;
+  }
+
+  .document-list__actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    gap: var(--spacing-sm) !important;
+  }
+  
+  .document-list__actions > * {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .document-list__actions > *:first-child {
+    width: 100% !important;
+  }
+
+  /* Consultation List Header - 검색창 세로 배치 */
+  .consultation-list__header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-md);
+  }
+}
+
+/* ============================================
+   Extra Large Screen (1700px 이하)
+   ============================================ */
+@media (max-width: 1700px) {
+  /* Document Table */
+  .document-table__header {
+    grid-template-columns: 1fr 110px 160px !important;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 110px 160px !important;
+  }
+}
+
+/* ============================================
+   Large Screen (1600px 이하)
+   ============================================ */
+@media (max-width: 1600px) {
+  /* Document Table */
+  .document-table__header {
+    grid-template-columns: 1fr 105px 150px !important;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 105px 150px !important;
+  }
+}
+
+/* ============================================
+   Medium-Large Screen (1500px 이하)
+   ============================================ */
+@media (max-width: 1500px) {
+  /* Document Table */
+  .document-table__header {
+    grid-template-columns: 1fr 100px 145px !important;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 100px 145px !important;
+  }
+}
+
+/* ============================================
+   Medium Screen (1400px 이하)
+   ============================================ */
+@media (max-width: 1400px) {
+  /* Main Layout */
+  .main-layout__content {
+    padding: var(--spacing-lg);
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  /* Document Table */
+  .document-table__header {
+    grid-template-columns: 1fr 100px 140px !important;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 100px 140px !important;
+  }
+
+  /* Document List & Preview */
+  .document-list,
+  .document-preview,
+  .consultation-list,
+  .consultation-detail {
+    flex: 1 1 auto;
+  }
+
+  /* Consultation List & Detail - 세로 배치 */
+  .consultation-list {
+    min-width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .consultation-detail {
+    height: auto;
+    max-height: none;
+    min-width: 100%;
+  }
+
+  /* 반응형에서 두 영역의 높이를 맞춤 */
+  .consultation-list,
+  .consultation-detail {
+    min-height: 500px;
+  }
+
+  /* Consultation Table - 스크롤 추가 */
+  .consultation-table__body {
+    display: block;
+    overflow-y: auto;
+    max-height: 400px;
+  }
+
+  .consultation-table thead {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .consultation-table tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  /* Consultation Table - 컬럼 너비 조정 */
+  .consultation-table th:nth-child(1),
+  .consultation-table td:nth-child(1) {
+    width: 38%;
+  }
+
+  .consultation-table th:nth-child(2),
+  .consultation-table td:nth-child(2) {
+    width: 38%;
+  }
+
+  .consultation-table th:nth-child(3),
+  .consultation-table td:nth-child(3) {
+    width: 24%;
+  }
+
+  /* Consultation Table - 폰트 크기 조정 */
+  .consultation-table th,
+  .consultation-table td {
+    font-size: 13px;
+    padding: var(--spacing-md);
+  }
+
+  /* Consultation Detail Section - 높이를 자동으로 */
+  .consultation-detail__section--ratio-3,
+  .consultation-detail__section--ratio-2 {
+    flex: 0 0 auto;
+  }
+}
+
+/* ============================================
+   Medium-Large Screen (1200px 이하)
+   ============================================ */
+@media (max-width: 1200px) {
+  /* Document List */
+  .document-list {
+    padding: var(--spacing-lg);
+    min-width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  /* Document Table */
+  .document-table {
+    min-width: 100%;
+  }
+
+  .document-table__header {
+    grid-template-columns: 1fr 100px 140px !important;
+    font-size: 13px;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .document-table__cell {
+    font-size: 13px;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 100px 140px !important;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .document-row__cell {
+    font-size: 13px;
+  }
+
+  /* Document Preview - 목록과 동일한 높이 */
+  .document-preview {
+    height: auto;
+    min-width: 100%;
+  }
+  
+  /* 반응형에서 두 영역의 높이를 맞춤 */
+  .document-list,
+  .document-preview {
+    min-height: 600px;
+  }
+}
+
+/* ============================================
+   Medium Screen (1024px 이하)
+   ============================================ */
+@media (max-width: 1024px) {
+  /* Document Table - 더 좁은 컬럼 */
+  .document-table__header {
+    grid-template-columns: 1fr 90px 130px !important;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 90px 130px !important;
+  }
+
+  /* Consultation List & Detail */
+  .consultation-list,
+  .consultation-detail {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 450px;
+  }
+
+  .consultation-list__header {
+    padding: var(--spacing-lg);
+  }
+
+  .consultation-list__content {
+    padding: 0;
+  }
+
+  .consultation-list__footer {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .consultation-detail__section {
+    padding: var(--spacing-lg);
+  }
+
+  /* Consultation Table - 컬럼 너비 조정 */
+  .consultation-table th:nth-child(1),
+  .consultation-table td:nth-child(1) {
+    width: 36%;
+  }
+
+  .consultation-table th:nth-child(2),
+  .consultation-table td:nth-child(2) {
+    width: 36%;
+  }
+
+  .consultation-table th:nth-child(3),
+  .consultation-table td:nth-child(3) {
+    width: 28%;
+  }
+
+  .consultation-row__question,
+  .consultation-row__answer {
+    max-width: 200px;
+  }
+
+  /* Consultation Table - 스크롤 높이 조정 */
+  .consultation-table__body {
+    max-height: 350px;
+  }
+}
+
+/* ============================================
+   Mobile (900px 이하)
+   ============================================ */
+@media (max-width: 900px) {
+  /* Document Table - 더 좁은 컬럼 */
+  .document-table__header {
+    grid-template-columns: 1fr 85px 120px !important;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 85px 120px !important;
+  }
+
+  /* Consultation Pages */
+  .consultation-list,
+  .consultation-detail {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 400px;
+    flex: 1 1 auto !important;
+  }
+
+  .consultation-list {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  /* Consultation Table - 컬럼 너비 조정 */
+  .consultation-table th:nth-child(1),
+  .consultation-table td:nth-child(1) {
+    width: 35%;
+  }
+
+  .consultation-table th:nth-child(2),
+  .consultation-table td:nth-child(2) {
+    width: 35%;
+  }
+
+  .consultation-table th:nth-child(3),
+  .consultation-table td:nth-child(3) {
+    width: 30%;
+  }
+
+  .consultation-row__question,
+  .consultation-row__answer {
+    max-width: 150px;
+  }
+
+  /* Consultation Detail - 패딩 축소 */
+  .consultation-detail__section {
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .consultation-detail__info-item .label {
+    min-width: 80px;
+    max-width: 100px;
+  }
+
+  /* Consultation Table - 스크롤 높이 조정 */
+  .consultation-table__body {
+    max-height: 320px;
+  }
+}
+
+/* ============================================
+   Tablet (768px 이하)
+   ============================================ */
+@media (max-width: 768px) {
+  /* Main Layout */
+  .main-layout__content {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+    overflow-x: auto;
+  }
+
+  /* Header */
+  .header__container {
+    padding: 0 var(--spacing-md);
+  }
+
+  .header__right {
+    gap: var(--spacing-md);
+  }
+
+  .header__nav-item {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 12px;
+  }
+
+  .header__logo-image {
+    height: 24px;
+  }
+
+  /* Document List */
+  .document-list {
+    padding: var(--spacing-md);
+    gap: var(--spacing-lg);
+    min-width: 100%;
+    overflow-x: visible;
+    height: auto;
+    max-height: none;
+  }
+
+  .document-list__title h2 {
+    font-size: var(--font-size-md);
+  }
+
+  /* Document Table - 모바일 최적화 (문서명, 날짜, 작업만 표시) */
+  .document-table {
+    min-width: 100%;
+    overflow-x: visible;
+  }
+
+  .document-table__header {
+    grid-template-columns: 1fr 80px 120px !important;
+    padding: var(--spacing-sm);
+    font-size: 12px;
+  }
+
+  .document-table__body {
+    max-height: calc(100vh - 500px);
+    min-height: 300px;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 80px 120px !important;
+    padding: var(--spacing-sm);
+    font-size: 12px;
+  }
+
+  /* Document Preview - 목록과 동일한 높이 */
+  .document-preview {
+    height: auto;
+    min-width: 320px;
+  }
+  
+  /* 반응형에서 두 영역의 높이를 맞춤 */
+  .document-list,
+  .document-preview {
+    min-height: 500px;
+  }
+
+  .document-preview__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+  }
+
+  .document-preview__title {
+    font-size: var(--font-size-md);
+  }
+
+  .document-preview__content {
+    padding: var(--spacing-lg);
+  }
+
+  .document-preview__pdf canvas {
+    max-width: 100%;
+  }
+
+  .document-preview__pdf-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Document Info Card */
+  .document-info-card {
+    padding: var(--spacing-lg);
+  }
+
+  .document-info-card__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+
+  .document-info-card__label {
+    min-width: auto;
+    font-size: 12px;
+  }
+
+  .document-info-card__value {
+    font-size: var(--font-size-sm);
+  }
+
+  /* Document Chat Preview */
+  .document-chat-preview__messages {
+    padding: var(--spacing-lg);
+  }
+
+  .document-chat-preview__input-area {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .document-chat-preview__input {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .document-chat-preview__send-button {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .document-chat-preview__send-button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Chat Message */
+  .chat-message__wrapper {
+    max-width: 90%;
+  }
+
+  .chat-message__avatar {
+    height: 28px;
+  }
+
+  .chat-message__bubble {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 13px;
+  }
+
+  .chat-message__timestamp {
+    font-size: 11px;
+  }
+
+  /* Upload Modal */
+  .upload-modal-overlay {
+    padding: var(--spacing-md);
+  }
+
+  .upload-modal {
+    max-width: 100%;
+    min-width: 320px;
+    max-height: 95vh;
+  }
+
+  .upload-modal__header,
+  .upload-modal__body,
+  .upload-modal__footer {
+    padding: var(--spacing-lg);
+  }
+
+  .upload-modal__title {
+    font-size: var(--font-size-md);
+  }
+
+  /* Buttons */
+  .button--medium {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 13px;
+  }
+
+  .button--large {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-size-sm);
+  }
+
+  /* Search Input */
+  .search-input__field {
+    font-size: 13px;
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) 36px;
+  }
+
+  .search-input__icon {
+    font-size: 16px;
+    left: var(--spacing-sm);
+  }
+
+  /* Language Selector */
+  .language-selector__button {
+    padding: 4px 8px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .language-selector__dropdown {
+    min-width: 120px;
+  }
+
+  .language-selector__option {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* Status Indicator */
+  .status-indicator {
+    font-size: 12px;
+  }
+
+  .status-indicator__icon {
+    font-size: 14px;
+  }
+
+  /* Icon Button */
+  .icon-button--medium {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+
+  .icon-button--large {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  /* Consultation List */
+  .consultation-list {
+    min-height: 350px;
+  }
+
+  .consultation-list__header {
+    padding: var(--spacing-md);
+  }
+
+  .consultation-list__title h2 {
+    font-size: var(--font-size-md);
+  }
+
+  .consultation-list__footer {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  /* Consultation Table */
+  .consultation-table {
+    font-size: 13px;
+  }
+
+  .consultation-table th,
+  .consultation-table td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 12px;
+  }
+
+  .consultation-row__question,
+  .consultation-row__answer {
+    max-width: 120px;
+  }
+
+  /* Consultation Detail */
+  .consultation-detail {
+    min-height: 350px;
+  }
+
+  .consultation-detail__section {
+    padding: var(--spacing-md);
+  }
+
+  .consultation-detail__section-header {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .consultation-detail__section-header svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .consultation-detail__section-header h3 {
+    font-size: 13px;
+  }
+
+  .consultation-detail__info-grid {
+    gap: var(--spacing-xs);
+  }
+
+  .consultation-detail__info-item {
+    font-size: 12px;
+    gap: var(--spacing-xs);
+  }
+
+  .consultation-detail__info-item .label {
+    min-width: 70px;
+    max-width: 90px;
+    font-size: 11px;
+  }
+
+  .consultation-detail__info-item .value {
+    font-size: 13px;
+  }
+
+  .consultation-detail__text-content {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Consultation Table - 스크롤 높이 조정 */
+  .consultation-table__body {
+    max-height: 280px;
+  }
+}
+
+/* ============================================
+   640px 이하 - 좁은 화면
+   ============================================ */
+@media (max-width: 640px) {
+  /* Document Table - 더 콤팩트하게 */
+  .document-table__header {
+    grid-template-columns: 1fr 70px 100px !important;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 70px 100px !important;
+  }
+
+  .document-table,
+  .document-table__header,
+  .document-row {
+    font-size: 12px;
+  }
+
+  .document-row__file-type {
+    gap: 4px;
+  }
+
+  .document-row__file-type img {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  /* Consultation List */
+  .consultation-list {
+    min-height: 300px;
+  }
+
+  .consultation-list__header {
+    padding: var(--spacing-sm);
+  }
+
+  .consultation-list__title h2 {
+    font-size: 14px;
+  }
+
+  /* Consultation Table - 더 콤팩트하게 */
+  .consultation-table {
+    font-size: 11px;
+  }
+
+  .consultation-table th,
+  .consultation-table td {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 11px;
+  }
+
+  .consultation-table th:nth-child(1),
+  .consultation-table td:nth-child(1) {
+    width: 38%;
+  }
+
+  .consultation-table th:nth-child(2),
+  .consultation-table td:nth-child(2) {
+    width: 38%;
+  }
+
+  .consultation-table th:nth-child(3),
+  .consultation-table td:nth-child(3) {
+    width: 24%;
+  }
+
+  .consultation-row__question,
+  .consultation-row__answer {
+    max-width: 100px;
+  }
+
+  /* Consultation Detail */
+  .consultation-detail {
+    min-height: 300px;
+  }
+
+  .consultation-detail__section {
+    padding: var(--spacing-sm);
+  }
+
+  .consultation-detail__section-header {
+    margin-bottom: var(--spacing-xs);
+    padding-bottom: 4px;
+  }
+
+  .consultation-detail__section-header svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .consultation-detail__section-header h3 {
+    font-size: 12px;
+  }
+
+  .consultation-detail__info-grid {
+    gap: 6px;
+  }
+
+  .consultation-detail__info-item {
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .consultation-detail__info-item .label {
+    min-width: 60px;
+    max-width: 80px;
+    font-size: 10px;
+  }
+
+  .consultation-detail__info-item .value {
+    font-size: 12px;
+  }
+
+  .consultation-detail__text-content {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* Consultation Table - 스크롤 높이 조정 */
+  .consultation-table__body {
+    max-height: 250px;
+  }
+}
+
+/* ============================================
+   Small Mobile (480px 이하)
+   ============================================ */
+@media (max-width: 480px) {
+  /* Main Layout */
+  .main-layout__content {
+    padding: var(--spacing-sm);
+  }
+
+  /* Header */
+  .header {
+    height: auto;
+    min-height: 56px;
+  }
+
+  .header__container {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .header__right {
+    gap: var(--spacing-sm);
+  }
+
+  .header__nav {
+    width: 100%;
+    order: 3;
+    justify-content: center;
+  }
+
+  /* Document List */
+  .document-list {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-md);
+    min-width: 320px;
+  }
+
+  /* Document Table - 매우 작은 화면 최적화 */
+  .document-table__header {
+    grid-template-columns: 1fr 60px 90px !important;
+    padding: var(--spacing-sm);
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 60px 90px !important;
+    padding: var(--spacing-sm);
+  }
+
+  .document-table,
+  .document-table__header,
+  .document-row {
+    font-size: 11px;
+  }
+
+  .document-row__file-type {
+    gap: 2px;
+  }
+
+  .document-row__file-type img {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .document-row__file-type span {
+    font-size: 10px;
+  }
+
+  .document-table__cell,
+  .document-row__cell {
+    padding: 4px;
+  }
+
+  /* Document Preview */
+  .document-preview {
+    height: 400px;
+    min-width: 300px;
+  }
+
+  .document-preview__header,
+  .document-preview__content {
+    padding: var(--spacing-md);
+  }
+
+  .document-preview__pdf {
+    padding: var(--spacing-sm);
+  }
+
+  .document-preview__empty {
+    padding: var(--spacing-xl);
+  }
+
+  /* Document Info Card */
+  .document-info-card {
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  /* Upload Modal */
+  .upload-modal-overlay {
+    padding: var(--spacing-sm);
+  }
+
+  .upload-modal {
+    min-width: 280px;
+  }
+
+  .upload-modal__header,
+  .upload-modal__body,
+  .upload-modal__footer {
+    padding: var(--spacing-md);
+  }
+
+  .upload-modal__footer {
+    flex-direction: column-reverse;
+    gap: var(--spacing-sm);
+  }
+
+  .upload-modal__footer button {
+    width: 100%;
+  }
+
+  .upload-modal__dropzone {
+    padding: var(--spacing-lg);
+  }
+
+  .upload-modal__content-preview {
+    max-height: 150px;
+  }
+
+  /* Pagination */
+  .pagination {
+    gap: 4px;
+    padding: var(--spacing-md) 0;
+    flex-wrap: wrap;
+  }
+
+  .pagination__button {
+    min-width: 28px;
+    height: 28px;
+    font-size: 12px;
+    padding: 0 6px;
+  }
+
+  .pagination__button--arrow {
+    font-size: 16px;
+  }
+
+  .pagination__ellipsis {
+    min-width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  /* Badge */
+  .badge {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+
+  /* Checkbox */
+  .checkbox__input {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* File Type Icon */
+  .document-row__file-type svg,
+  .file-type-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Consultation List */
+  .consultation-list {
+    min-height: 280px;
+    padding: 0;
+  }
+
+  .consultation-list__header {
+    padding: var(--spacing-sm);
+  }
+
+  .consultation-list__title h2 {
+    font-size: 13px;
+  }
+
+  .consultation-list__footer {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  /* Consultation Table */
+  .consultation-table {
+    font-size: 10px;
+  }
+
+  .consultation-table th,
+  .consultation-table td {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .consultation-table th:nth-child(1),
+  .consultation-table td:nth-child(1) {
+    width: 40%;
+  }
+
+  .consultation-table th:nth-child(2),
+  .consultation-table td:nth-child(2) {
+    width: 40%;
+  }
+
+  .consultation-table th:nth-child(3),
+  .consultation-table td:nth-child(3) {
+    width: 20%;
+  }
+
+  .consultation-row__question,
+  .consultation-row__answer {
+    max-width: 80px;
+  }
+
+  /* Consultation Detail */
+  .consultation-detail {
+    min-height: 280px;
+    gap: var(--spacing-sm);
+  }
+
+  .consultation-detail__section {
+    padding: var(--spacing-sm);
+  }
+
+  .consultation-detail__section-header {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+  }
+
+  .consultation-detail__section-header svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .consultation-detail__section-header h3 {
+    font-size: 11px;
+  }
+
+  .consultation-detail__info-grid {
+    gap: 4px;
+  }
+
+  .consultation-detail__info-item {
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .consultation-detail__info-item .label {
+    min-width: 55px;
+    max-width: 70px;
+    font-size: 9px;
+  }
+
+  .consultation-detail__info-item .value {
+    font-size: 11px;
+  }
+
+  .consultation-detail__text-content {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  /* Consultation Table - 스크롤 높이 조정 */
+  .consultation-table__body {
+    max-height: 230px;
+  }
+}
+
+/* ============================================
+   360px 이하 - 매우 작은 화면
+   ============================================ */
+@media (max-width: 360px) {
+  /* Document Table - 최소 크기 최적화 */
+  .document-table__header {
+    grid-template-columns: 1fr 50px 80px !important;
+    padding: 6px;
+  }
+
+  .document-row {
+    grid-template-columns: 1fr 50px 80px !important;
+    padding: 6px;
+  }
+
+  .document-table,
+  .document-table__header,
+  .document-row {
+    font-size: 10px;
+  }
+
+  .document-row__file-type {
+    gap: 2px;
+  }
+
+  .document-row__file-type img {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  .document-row__file-type span {
+    font-size: 9px;
+  }
+
+  .document-table__cell,
+  .document-row__cell {
+    padding: 2px;
+  }
+
+  /* Document List */
+  .document-list {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .document-list__title h2 {
+    font-size: 14px;
+  }
+
+  /* Search Input & Button */
+  .document-list__actions input {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .document-list__actions button {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  /* Consultation List */
+  .consultation-list {
+    min-height: 250px;
+  }
+
+  .consultation-list__header {
+    padding: 8px;
+  }
+
+  .consultation-list__title h2 {
+    font-size: 12px;
+  }
+
+  /* Consultation Table */
+  .consultation-table {
+    font-size: 9px;
+  }
+
+  .consultation-table th,
+  .consultation-table td {
+    padding: 4px 6px;
+    font-size: 9px;
+  }
+
+  .consultation-row__question,
+  .consultation-row__answer {
+    max-width: 70px;
+  }
+
+  /* Consultation Detail */
+  .consultation-detail {
+    min-height: 250px;
+    gap: 8px;
+  }
+
+  .consultation-detail__section {
+    padding: 8px;
+  }
+
+  .consultation-detail__section-header svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .consultation-detail__section-header h3 {
+    font-size: 10px;
+  }
+
+  .consultation-detail__info-item .label {
+    min-width: 50px;
+    max-width: 60px;
+    font-size: 8px;
+  }
+
+  .consultation-detail__info-item .value {
+    font-size: 10px;
+  }
+
+  .consultation-detail__text-content {
+    font-size: 10px;
+  }
+
+  /* Consultation Table - 스크롤 높이 조정 */
+  .consultation-table__body {
+    max-height: 200px;
+  }
+}
+

@@ -1,0 +1,291 @@
+/* UserManagementPage - MainLayout 내부에서 작동 (DashboardPage와 동일한 구조) */
+.user-management-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-secondary);
+}
+
+.user-management-page__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 섹션 */
+.user-management-page__section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 카드 */
+.user-management-page__card {
+  flex: 1;
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 카드 헤더 */
+.user-management-page__card-header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--color-border-primary);
+}
+
+.user-management-page__header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-management-page__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.user-management-page__subtitle {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.user-management-page__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-management-page__total-count {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary);
+  padding: 6px 16px;
+  background-color: rgba(var(--color-primary-rgb, 59, 130, 246), 0.1);
+  border-radius: 20px;
+}
+
+/* 테이블 컨테이너 */
+.user-management-page__table-container {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+/* 테이블 */
+.user-management-page__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.user-management-page__table thead {
+  position: sticky;
+  top: 0;
+  background-color: var(--color-bg-secondary);
+  z-index: 1;
+}
+
+.user-management-page__table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid var(--color-border-primary);
+  white-space: nowrap;
+}
+
+.user-management-page__table td {
+  padding: 12px 16px;
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border-secondary);
+}
+
+.user-management-page__table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.user-management-page__table tbody tr:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+/* 권한 배지 */
+.user-management-page__role {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user-management-page__role.admin {
+  background-color: rgba(244, 67, 54, 0.1);
+  color: var(--color-error);
+}
+
+.user-management-page__role.manager {
+  background-color: rgba(255, 152, 0, 0.1);
+  color: #ff9800;
+}
+
+.user-management-page__role.user {
+  background-color: rgba(0, 102, 255, 0.1);
+  color: var(--color-primary);
+}
+
+/* 업체 유형 배지 */
+.user-management-page__tenant-type {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user-management-page__tenant-type.mart {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+}
+
+.user-management-page__tenant-type.operator {
+  background-color: rgba(156, 39, 176, 0.1);
+  color: #9c27b0;
+}
+
+/* 작업 버튼 */
+.user-management-page__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+}
+
+.user-management-page__action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.user-management-page__action-btn--edit {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.user-management-page__action-btn--edit:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.user-management-page__action-btn--delete {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.user-management-page__action-btn--delete:hover {
+  background-color: var(--color-error);
+  color: white;
+}
+
+.user-management-page__action-btn:active {
+  transform: scale(0.95);
+}
+
+/* 테넌트 ID 복사 */
+.user-management-page__tenant-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-management-page__copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: none;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+  opacity: 0.7;
+}
+
+.user-management-page__copy-btn:hover {
+  opacity: 1;
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.user-management-page__copy-btn:active {
+  transform: scale(0.95);
+}
+
+/* 로딩 및 빈 상태 */
+.user-management-page__loading,
+.user-management-page__empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.user-management-page__loading p,
+.user-management-page__empty p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .user-management-page__card {
+    padding: 16px;
+  }
+
+  .user-management-page__card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .user-management-page__header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .user-management-page__table {
+    font-size: 12px;
+  }
+
+  .user-management-page__table th,
+  .user-management-page__table td {
+    padding: 8px 12px;
+  }
+}

@@ -1,0 +1,34 @@
+.consultation-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-bg-primary);
+  table-layout: fixed;
+}
+
+.consultation-table th {
+  padding: var(--spacing-md) var(--spacing-lg);
+  text-align: left;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid var(--color-border-primary);
+  white-space: nowrap;
+}
+
+.consultation-table th:nth-child(1) {
+  width: 40%;
+}
+
+.consultation-table th:nth-child(2) {
+  width: 40%;
+}
+
+.consultation-table th:nth-child(3) {
+  width: 20%;
+  text-align: center;
+}
+
+.consultation-table__body {
+  overflow-y: visible;
+}
+

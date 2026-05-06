@@ -1,0 +1,221 @@
+/* Consultation History Page - Service List Style */
+.consultation-history-page {
+  width: 100%;
+  height: 100%;
+  background-color: #f8fafc;
+  overflow: hidden;
+  /* Changed from auto to hidden for split view */
+  padding: 24px;
+}
+
+.service-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.service-list-title h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.service-list-title p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Filter Bar */
+.service-filter-bar {
+  background-color: white;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-shrink: 0;
+  /* Prevent shrinking in flex container */
+}
+
+.filter-input {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 200px;
+  outline: none;
+}
+
+.filter-input:focus {
+  border-color: #4a6cf7;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 120px;
+  outline: none;
+  background-color: white;
+  color: #64748b;
+}
+
+.filter-search-btn {
+  background-color: #4a6cf7;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.filter-reset-btn {
+  background-color: white;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Split View Container */
+.consultation-split-container {
+  display: flex;
+  gap: 0;
+  height: calc(100% - 160px);
+  /* Adjust based on header/filter height */
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: white;
+  overflow: hidden;
+}
+
+.consultation-list-pane {
+  flex: 6;
+  /* 60% */
+  /* Remove overflow-y: auto from here, handle inside */
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2e8f0;
+  min-width: 0;
+  /* Important for flex child text truncation */
+  transition: all 0.3s ease;
+}
+
+.consultation-list-pane.full-width {
+  flex: 1;
+  /* 100% when no detail is clear, or just let it grow */
+  border-right: none;
+}
+
+.consultation-detail-pane {
+  flex: 4;
+  /* 40% */
+  /* width: 400px; Remove fixed width */
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  border-left: 1px solid #e2e8f0;
+  background-color: white;
+}
+
+/* Service List Table in Split View */
+.service-list-container {
+  /* This now acts as the flex container for header, content, footer */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: white;
+}
+
+.service-list-content-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+.service-list-footer-wrapper {
+  flex-shrink: 0;
+  border-top: 1px solid #e2e8f0;
+  background-color: white;
+}
+
+.service-list-table-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.service-list-table-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.service-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.service-table th {
+  padding: 12px 24px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* If detail is open, we can hide some columns on smaller screens if needed, 
+   but for now we keep it responsive naturally */
+
+.service-table td {
+  padding: 16px 24px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.service-table tr:hover {
+  background-color: #f8fafc;
+}
+
+.service-table tbody tr {
+  cursor: pointer;
+}
+
+.service-table tbody tr.selected {
+  background-color: #eff6ff;
+}
+
+/* Status Text */
+.status-active {
+  color: #3b82f6;
+  font-weight: 500;
+}

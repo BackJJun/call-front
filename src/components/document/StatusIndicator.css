@@ -1,0 +1,40 @@
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+}
+
+.status-indicator__icon {
+  font-size: 16px;
+}
+
+.status-indicator__icon--spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.status-indicator--success {
+  color: var(--color-success);
+}
+
+.status-indicator--failed {
+  color: var(--color-error);
+}
+
+.status-indicator--uploading {
+  color: var(--color-info);
+}
+
+.status-indicator__text {
+  font-weight: var(--font-weight-medium);
+}
+

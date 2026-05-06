@@ -1,0 +1,213 @@
+/* CallBoto Service Page Style */
+.callboto-service-page {
+  width: 100%;
+  height: 100%;
+  background-color: #f8fafc;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.service-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.service-list-title h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.service-list-title p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+.create-service-btn {
+  background-color: #4a6cf7;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.create-service-btn:hover {
+  background-color: #3b5de7;
+}
+
+/* Filter Bar */
+.service-filter-bar {
+  background-color: white;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-input {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 200px;
+  outline: none;
+}
+
+.filter-input:focus {
+  border-color: #4a6cf7;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 120px;
+  outline: none;
+  background-color: white;
+  color: #64748b;
+}
+
+.filter-search-btn {
+  background-color: #4a6cf7;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.filter-reset-btn {
+  background-color: white;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Service List Table */
+.service-list-container {
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.service-list-table-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.service-list-table-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.service-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.service-table th {
+  padding: 12px 24px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+  background-color: #fff;
+}
+
+.service-table td {
+  padding: 16px 24px;
+  font-size: 14px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.service-table tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Service Type Badge */
+.service-type-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 60px;
+}
+
+.type-faq { background-color: #e0f2fe; color: #0284c7; }
+.type-operator { background-color: #ffedd5; color: #ea580c; }
+.type-claim { background-color: #fee2e2; color: #dc2626; }
+.type-reservation { background-color: #dcfce7; color: #16a34a; }
+.type-secretary { background-color: #f3e8ff; color: #9333ea; }
+.type-callback { background-color: #f3e8ff; color: #9333ea; }
+
+/* Status Text */
+.status-active {
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.status-inactive {
+  color: #f97316;
+  font-weight: 500;
+}
+
+.service-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e2e8f0;
+  background-color: white;
+  color: #334155;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.service-edit-btn:hover {
+  border-color: #cbd5e1;
+  background-color: #f8fafc;
+}
+
+.service-edit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

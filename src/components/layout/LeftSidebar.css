@@ -1,0 +1,115 @@
+.left-sidebar {
+  width: 200px;
+  background: linear-gradient(180deg, #4a6cf7 0%, #3b5de7 100%);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo */
+.left-sidebar__logo {
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.left-sidebar__logo-img {
+  height: 50px;
+  width: auto;
+}
+
+/* Navigation */
+.left-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  gap: 4px;
+  flex: 1;
+}
+
+.left-sidebar__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: transparent;
+}
+
+.left-sidebar__nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.left-sidebar__nav-item--active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-weight: 600;
+}
+
+.left-sidebar__nav-item--active:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.left-sidebar__icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+  .left-sidebar {
+    width: 180px;
+  }
+
+  .left-sidebar__nav-item {
+    padding: 9px 12px;
+    font-size: 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .left-sidebar {
+    width: 160px;
+  }
+
+  .left-sidebar__nav-item {
+    padding: 8px 10px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .left-sidebar__icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .left-sidebar {
+    width: 56px;
+  }
+
+  .left-sidebar__logo-img {
+    height: 24px;
+  }
+
+  .left-sidebar__nav-item span {
+    display: none;
+  }
+
+  .left-sidebar__nav-item {
+    justify-content: center;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,42 @@
+.document-table {
+  width: 100%;
+  background-color: var(--color-bg-primary);
+  table-layout: fixed;
+}
+
+.document-table__header {
+  display: grid;
+  grid-template-columns: 2fr 120px 200px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  font-weight: 500;
+  font-size: 13px;
+  color: #64748b;
+  background-color: #f8fafc;
+}
+
+.document-table__cell {
+  padding: 0 var(--spacing-sm);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.document-table__cell--checkbox {
+  display: flex;
+  justify-content: center;
+}
+
+.document-table__cell--name {
+  min-width: 0;
+  text-align: left;
+}
+
+.document-table__cell--type {
+  text-align: left;
+}
+
+.document-table__body {
+  overflow-y: visible;
+}
+

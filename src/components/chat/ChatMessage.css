@@ -1,0 +1,119 @@
+/* Bot Message */
+.chat-msg-bot {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+  max-width: 90%;
+  align-self: flex-start;
+  margin-right: auto;
+}
+
+.chat-msg-bot__header {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* 필요시 제거 가능하지만 유지 */
+  margin-bottom: 4px;
+}
+
+.chat-msg-bot__logo {
+  height: 35px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.chat-msg-bot__content {
+  display: flex;
+  align-items: flex-end; /* 타임스탬프 하단 */
+  gap: 6px;
+  padding-left: 0; /* 들여쓰기 제거 */
+}
+
+/* 연속 메시지일 때도 들여쓰기 제거 */
+.chat-msg-bot__content.no-avatar {
+  padding-left: 0; 
+}
+
+.chat-msg-bot__bubble {
+  background-color: #F3F4F6;
+  color: #1F2937;
+  padding: 10px 14px;
+  border-radius: 12px;
+  /* border-top-left-radius: 2px; 취향이나, 위 구조에선 둥근게 나을수도. 일단 유지 */
+  border-top-left-radius: 2px; 
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.chat-msg-bot__bubble:has(.loading-dots) {
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.chat-msg-bot__time {
+  font-size: 11px;
+  color: #9CA3AF;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+/* User Message */
+.chat-msg-user {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+  max-width: 90%;
+  align-self: flex-end; /* 부모 flex-col 기준 */
+  margin-left: auto;
+}
+
+.chat-msg-user__content {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.chat-msg-user__bubble {
+  background-color: #4A6CF7;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border-top-right-radius: 2px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.chat-msg-user__time {
+  font-size: 11px;
+  color: #9CA3AF;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+/* Fade In Animation */
+.chat-msg-bot, .chat-msg-user {
+  animation: chat-message-fade-in 0.3s ease-out;
+}
+
+@keyframes chat-message-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
